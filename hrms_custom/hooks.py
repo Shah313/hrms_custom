@@ -21,6 +21,29 @@ app_license = "mit"
 # 	}
 # ]
 
+
+scheduler_events = {
+    "cron": {
+        # Every 5 minutes — matches default "5 Minutes" sync interval on device
+        "*/5 * * * *": [
+            "hrms_custom.attendance_sync.sync_all_active_devices"
+        ],
+    }
+}
+
+# ── DocType JS (client-side button wiring) ─────────────────────────────────────
+# These wire the "Sync Attendance Now" and "Pull Employees from Device" buttons
+# on the Hikvision Device form to their backend API functions.
+
+doctype_js = {
+    "Hikvision Device": "public/js/hikvision_device.js"
+}
+
+doctype_list_js = {
+    "Hikvision Attendance Log": "public/js/hikvision_attendance_log_list.js"
+}
+
+
 # Includes in <head>
 # ------------------
 
